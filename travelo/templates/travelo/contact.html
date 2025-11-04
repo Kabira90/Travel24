@@ -1,0 +1,72 @@
+{% extends 'travelo/base.html' %}
+{% load static %}
+
+{% block title %}Contact - Travel24{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-white bg-black d-inline-block px-4 py-2 rounded-3 shadow-sm">
+            ✉️ Contact Us
+        </h1>
+        <p class="text-muted mt-3 fs-5">
+            Have questions, collaborations, or travel stories to share? We'd love to hear from you!
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h4 class="text-center text-dark mb-4">Get in Touch</h4>
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-control form-control-lg" placeholder="Enter your name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control form-control-lg" placeholder="Enter your email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label fw-semibold">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-control form-control-lg" placeholder="Enter the subject" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label fw-semibold">Message</label>
+                            <textarea id="message" name="message" rows="5" class="form-control form-control-lg" placeholder="Write your message..." required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-dark btn-lg px-5">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <h5 class="text-dark fw-bold mb-3">📍 Our Office</h5>
+                <p class="text-muted mb-1">Dokri City, Sindh, Pakistan</p>
+                <p class="text-muted mb-1">Email: <a href="mailto:contact@travel24.com" class="text-dark text-decoration-none">contact@travel24.com</a></p>
+                <p class="text-muted">Phone: +92 300 1234567</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f9f9f9;
+    }
+    .card {
+        border-radius: 15px;
+    }
+    .btn-dark:hover {
+        background-color: #ffc107;
+        color: black;
+        transition: 0.3s ease;
+    }
+</style>
+{% endblock %}

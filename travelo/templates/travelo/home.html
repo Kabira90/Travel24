@@ -1,0 +1,47 @@
+{% extends 'travelo/base.html' %}
+{% block title %}Home - Travel24{% endblock %}
+{% block content %}
+
+<h1 class="text-center text-primary mb-4">🌴 Welcome to Travel24</h1>
+<p class="text-center text-muted mb-5 fs-5">
+  Discover breathtaking destinations, unique cultures, and travel tips from around the world.
+</p>
+
+{% if posts %}
+  <div id="postCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+
+      {% for post in posts %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="d-flex justify-content-center">
+            <a href="{% url 'post_detail' post.id %}" class="text-decoration-none text-dark">
+              <div class="card shadow-sm border-0" style="width: 40rem; cursor: pointer;">
+                {% if post.image %}
+                  <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 400px; object-fit: cover; border-radius: 10px;">
+                {% endif %}
+                <div class="card-body text-center">
+                  <h5 class="card-title fw-bold">{{ post.title }}</h5>
+                  <p class="card-text text-muted">{{ post.content|truncatewords:30 }}</p>
+                  <span class="btn btn-outline-primary">Read More →</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#postCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#postCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+{% else %}
+  <p class="text-center text-muted">No posts have been published yet.</p>
+{% endif %}
+
+{% endblock %}

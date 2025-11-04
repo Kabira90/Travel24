@@ -1,0 +1,62 @@
+{% extends 'travelo/base.html' %}
+{% load static %}
+
+{% block title %}Travel24 - Blog Posts{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold text-primary">🌍 Explore Our Latest Blog Posts</h1>
+        <p class="text-muted fs-5">Get inspired by stories, guides, and travel tips from around the world.</p>
+    </div>
+
+    <!-- 🔍 Search Bar -->
+    <form method="GET" class="d-flex justify-content-center mb-5">
+        <input 
+            type="text" 
+            name="q" 
+            class="form-control w-50 me-2 shadow-sm" 
+            placeholder="Search posts by title or content..." 
+            value="{{ request.GET.q }}"
+        >
+        <button type="submit" class="btn btn-primary px-4">Search</button>
+    </form>
+
+    {% if posts %}
+        <div class="row">
+            {% for post in posts %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <a href="{% url 'post_detail' post.id %}" class="text-decoration-none text-dark">
+                        <div class="card h-100 shadow-sm border-0 post-card">
+                            {% if post.image %}
+                                <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 230px; object-fit: cover;">
+                            {% else %}
+                                <img src="{% static 'travelo/default.jpg' %}" class="card-img-top" alt="Default image" style="height: 230px; object-fit: cover;">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-dark">{{ post.title }}</h5>
+                                <p class="card-text text-secondary mb-3">{{ post.content|truncatewords:25 }}</p>
+                                <span class="text-primary fw-semibold">Read More →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center">
+            <p class="fs-5 text-muted">No posts found for your search.</p>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+.post-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+</style>
+{% endblock %}

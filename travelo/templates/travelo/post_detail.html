@@ -1,0 +1,31 @@
+{% extends 'travelo/base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - Travel24{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 850px;">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">{{ post.title }}</h1>
+        <p class="text-muted">Published on {{ post.published_date|date:"F j, Y" }}</p>
+    </div>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid rounded shadow mb-4">
+    {% endif %}
+
+    <div class="content text-secondary fs-5 lh-lg mb-5">
+        {{ post.content|linebreaks }}
+    </div>
+
+    <div class="text-center">
+        <a href="/posts/" class="btn btn-outline-primary px-4">← Back to all posts</a>
+    </div>
+</div>
+
+<style>
+    .content p {
+        margin-bottom: 1.2rem;
+    }
+</style>
+{% endblock %}
